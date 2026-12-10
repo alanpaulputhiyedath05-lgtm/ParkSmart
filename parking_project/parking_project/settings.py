@@ -29,7 +29,7 @@ STRIPE_WEBHOOK_SECRET = os.getenv('STRIPE_WEBHOOK_SECRET')
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv('45y9oza9k3(nsb_%r7o^x@33w(gif3v+s4846xvj@t8d1^rhz4')
+SECRET_KEY =  os.environ.get('45y9oza9k3(nsb_%r7o^x@33w(gif3v+s4846xvj@t8d1^rhz4')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
