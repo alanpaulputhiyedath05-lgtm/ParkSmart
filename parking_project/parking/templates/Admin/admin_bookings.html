@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Bookings | ParkSmart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f8f5;
+            color: #1f2937;
+        }
+
+        header {
+            background: #064e3b;
+            color: white;
+            padding: 22px 6%;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .top-section h2 {
+            color: #064e3b;
+            font-size: 25px;
+        }
+
+        .back-btn {
+            background: #059669;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        .table-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        th {
+            background: #ecfdf5;
+            color: #065f46;
+        }
+
+        select {
+            padding: 8px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #047857;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #6b7280;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6b7280;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ParkSmart - Admin Dashboard</h1>
+</header>
+
+<div class="container">
+
+    <div class="top-section">
+        <h2>Manage Parking Bookings</h2>
+
+        <a href="{% url 'admin_home' %}" class="back-btn">
+            Back to Dashboard
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="table-card">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Username</th>
+                    <th>Parking Slot</th>
+                    <th>Vehicle Number</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.id }}</td>
+                    <td>{{ booking.user.username }}</td>
+                    <td>{{ booking.parking_slot.slot_number }}</td>
+                    <td>{{ booking.vehicle_number }}</td>
+                    <td>{{ booking.start_time|date:"d-m-Y H:i" }}</td>
+                    <td>{{ booking.end_time|date:"d-m-Y H:i" }}</td>
+                    <td>₹{{ booking.total_amount }}</td>
+
+                    <td class="status">
+                        {{ booking.status }}
+                    </td>
+
+                    <td>
+                        <form method="POST"
+                              action="{% url 'update_booking_status' booking.id %}">
+                            {% csrf_token %}
+
+                            <select name="status" required>
+                                <option value="Pending"
+                                    {% if booking.status == 'Pending' %}selected{% endif %}>
+                                    Pending
+                                </option>
+
+                                <option value="Confirmed"
+                                    {% if booking.status == 'Confirmed' %}selected{% endif %}>
+                                    Confirmed
+                                </option>
+
+                                <option value="Cancelled"
+                                    {% if booking.status == 'Cancelled' %}selected{% endif %}>
+                                    Cancelled
+                                </option>
+
+                                <option value="Completed"
+                                    {% if booking.status == 'Completed' %}selected{% endif %}>
+                                    Completed
+                                </option>
+                            </select>
+
+                            <button type="submit">Update</button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="empty">
+                        No parking bookings found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 ParkSmart | Smart Parking Management System
+</footer>
+
+</body>
+</html>

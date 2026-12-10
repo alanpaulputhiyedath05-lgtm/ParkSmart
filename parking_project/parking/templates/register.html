@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ParkSmart - Register</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e7f7ed, #f8f9f5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 460px;
+            background: white;
+            padding: 38px 42px;
+            border-radius: 18px;
+            box-shadow: 0 12px 40px rgba(20, 65, 43, 0.12);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 800;
+            color: #123c2c;
+            margin-bottom: 8px;
+        }
+
+        .logo span {
+            color: #20a66b;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #829087;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #174b35;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .message {
+            background: #fff0f0;
+            color: #d93025;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            color: #34483e;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce5dd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #20a66b;
+            box-shadow: 0 0 0 3px rgba(32, 166, 107, 0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #176344;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #20a66b;
+            transform: translateY(-2px);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 23px;
+            color: #78877e;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #15945c;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #64756b;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            color: #20a66b;
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <div class="logo">Park<span>Smart</span></div>
+
+        <p class="subtitle">Smart Parking Management System</p>
+
+        <h1>User Registration</h1>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text"
+                       name="username"
+                       placeholder="Enter username"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email"
+                       name="email"
+                       placeholder="Enter email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel"
+                       name="phone"
+                       placeholder="Enter phone number"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password"
+                       name="password"
+                       placeholder="Enter password"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password"
+                       name="confirm_password"
+                       placeholder="Confirm password"
+                       required>
+            </div>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </div>
+
+        <a href="{% url 'home' %}" class="back-home">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</body>
+</html>

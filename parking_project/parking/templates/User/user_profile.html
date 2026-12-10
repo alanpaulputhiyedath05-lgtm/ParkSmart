@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | ParkSmart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8f5;
+            color: #263b30;
+        }
+
+        header {
+            background: #103e2d;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #83e6b1;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #e4f4e9;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #83e6b1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: 45px auto;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #176344, #23865c);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #d9f2e3;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(25,70,45,0.06);
+            border: 1px solid #e8eee8;
+        }
+
+        .profile-card h2 {
+            color: #174b35;
+            margin-bottom: 25px;
+        }
+
+        .profile-item {
+            padding: 17px 0;
+            border-bottom: 1px solid #e8eee8;
+        }
+
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+
+        .profile-item label {
+            display: block;
+            color: #718078;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .profile-item p {
+            color: #174b35;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .button {
+            display: inline-block;
+            background: #176344;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #20a66b;
+        }
+
+        footer {
+            background: #103e2d;
+            color: #d7eee1;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .profile-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">Park<span>Smart</span></div>
+
+    <nav>
+        <a href="{% url 'user_home' %}">Home</a>
+        <a href="{% url 'my_bookings' %}">My Bookings</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>My Profile 👤</h1>
+        <p>View your personal account information.</p>
+    </div>
+
+    <div class="profile-card">
+
+        <h2>Personal Information</h2>
+
+        <div class="profile-item">
+            <label>Username</label>
+            <p>{{ user.username }}</p>
+        </div>
+
+
+        <div class="profile-item">
+            <label>Email Address</label>
+            <p>{{ user.email|default:"Not provided" }}</p>
+        </div>
+
+        <div class="profile-item">
+            <label>Phone Number</label>
+            <p>{{ profile.phone }}</p>
+        </div>
+
+        <div class="profile-item">
+            <label>Date Joined</label>
+            <p>{{ user.date_joined|date:"d-m-Y" }}</p>
+        </div>
+          <a href="{% url 'edit_profile' %}" class="button">
+            Edit Profile
+          </a>
+
+         <a href="{% url 'user_home' %}" class="button">
+            Back to Dashboard
+        </a>
+
+        
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 ParkSmart. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

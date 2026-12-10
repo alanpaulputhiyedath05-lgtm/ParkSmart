@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ParkSmart | Smart Parking System</title>
+
+    <style>
+       
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8f9f5;
+    color: #1c3029;
+}
+
+/* Navigation */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #ffffff;
+    box-shadow: 0 3px 18px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 800;
+    color: #123c2c;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #20a66b;
+}
+
+nav a {
+    text-decoration: none;
+    color: #34483e;
+    margin-left: 32px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #20a66b;
+}
+
+/* Hero Section */
+.hero {
+    margin: 35px 5%;
+    min-height: 510px;
+    padding: 75px 8%;
+    border-radius: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(120deg, #103e2d, #176344);
+    color: white;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 590px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 54px;
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 22px;
+    letter-spacing: -1.5px;
+}
+
+.hero-content h1 span {
+    color: #83e6b1;
+}
+
+.hero-content p {
+    color: #d7eee1;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.buttons a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 15px 29px;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.register-btn {
+    background: #83e6b1;
+    color: #103e2d;
+}
+
+.register-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.login-btn {
+    border: 2px solid #b7ddc7;
+    color: white;
+}
+
+.login-btn:hover {
+    background: white;
+    color: #103e2d;
+}
+
+.hero-icon {
+    font-size: 175px;
+    margin-right: 30px;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 15px 15px rgba(0,0,0,0.2));
+}
+
+/* Decorative background */
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: rgba(131,230,177,0.09);
+    right: -80px;
+    top: -100px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    right: 220px;
+    bottom: -150px;
+}
+
+/* Features */
+.features {
+    padding: 65px 8% 85px;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 36px;
+    color: #153d2e;
+    margin-bottom: 14px;
+    font-weight: 800;
+}
+
+.features > p {
+    color: #78877e;
+    font-size: 16px;
+    margin-bottom: 45px;
+}
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.feature-card {
+    background: white;
+    padding: 42px 28px;
+    border-radius: 18px;
+    border: 1px solid #e8eee8;
+    box-shadow: 0 8px 28px rgba(24,70,48,0.06);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px rgba(24,70,48,0.12);
+}
+
+.feature-card .icon {
+    width: 78px;
+    height: 78px;
+    border-radius: 20px;
+    background: #e7f7ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    margin: 0 auto 24px;
+}
+
+.feature-card h3 {
+    font-size: 21px;
+    color: #174b35;
+    margin-bottom: 14px;
+}
+
+.feature-card p {
+    color: #78877e;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Footer */
+footer {
+    background: #103e2d;
+    color: #d7eee1;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 25px;
+    }
+
+    .hero-content h1 {
+        font-size: 39px;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .hero-icon {
+        font-size: 110px;
+        margin: 30px 0 0;
+    }
+
+    .feature-container {
+        grid-template-columns: 1fr;
+    }
+
+    .features h2 {
+        font-size: 29px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">Park<span>Smart</span></div>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="#features">Features</a>
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+            <h1>
+                Smart Parking,<br>
+                <span>Easy Living.</span>
+            </h1>
+
+            <p>
+                Welcome to ParkSmart – your smart parking management
+                solution. Find available parking spaces, book your
+                slot and enjoy a hassle-free parking experience.
+            </p>
+
+            <div class="buttons">
+                <a href="{% url 'register' %}" class="register-btn">
+                    Get Started
+                </a>
+
+                <a href="{% url 'login' %}" class="login-btn">
+                    Login
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-icon">🚗</div>
+
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+
+        <h2>Why Choose ParkSmart?</h2>
+
+        <p>Making parking simple, convenient and efficient.</p>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="icon">🅿️</div>
+                <h3>Easy Booking</h3>
+                <p>
+                    Find and book your parking space easily
+                    without wasting time.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">⏰</div>
+                <h3>Save Time</h3>
+                <p>
+                    Check parking availability and plan
+                    your parking in advance.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">💳</div>
+                <h3>Easy Payment</h3>
+                <p>
+                    Manage your parking payments
+                    conveniently through the system.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 ParkSmart. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

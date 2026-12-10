@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ParkSmart - User Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8f5;
+            color: #263b30;
+        }
+
+        /* Header */
+        header {
+            background: #103e2d;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #83e6b1;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            color: #e4f4e9;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #83e6b1;
+        }
+
+        /* Main Container */
+        .container {
+            padding: 40px 7%;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        /* Welcome */
+        .welcome {
+            background: linear-gradient(120deg, #176344, #23865c);
+            color: white;
+            padding: 38px 40px;
+            border-radius: 18px;
+            margin-bottom: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #d9f2e3;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* Dashboard Cards */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 27px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(25,70,45,0.06);
+            border: 1px solid #e8eee8;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #718078;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 34px;
+            font-weight: 800;
+            color: #174b35;
+        }
+
+        .green {
+            color: #20a66b !important;
+        }
+
+        .orange {
+            color: #d97706 !important;
+        }
+
+        .red {
+            color: #e05252 !important;
+        }
+
+        /* Parking Sections */
+        .section {
+            background: white;
+            padding: 30px;
+            margin-top: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(25,70,45,0.05);
+            border: 1px solid #e8eee8;
+        }
+
+        .section h2 {
+            color: #174b35;
+            font-size: 23px;
+            margin-bottom: 25px;
+        }
+
+        /* Slot Grid */
+        .slot-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        /* Individual Slot */
+        .slot {
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #d1e7d8;
+            transition: 0.3s;
+        }
+
+        .slot h3 {
+            font-size: 22px;
+            color: #174b35;
+            margin-bottom: 10px;
+        }
+
+        .slot p {
+            font-size: 13px;
+            color: #68786e;
+            margin-bottom: 10px;
+        }
+
+        /* Available Slot */
+        .available-slot {
+            background: #dcfce7;
+            border-color: #22c55e;
+        }
+
+        .available-slot:hover {
+            background: #bbf7d0;
+            transform: translateY(-4px);
+            box-shadow: 0 7px 20px rgba(25,70,45,0.08);
+        }
+
+        /* Reserved Slot */
+        .reserved-slot {
+            background: #fef3c7;
+            border-color: #f59e0b;
+        }
+
+        /* Occupied Slot */
+        .occupied-slot {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+
+        .available {
+            color: #15803d !important;
+            font-weight: bold;
+        }
+
+        .reserved {
+            color: #b45309 !important;
+            font-weight: bold;
+        }
+
+        .occupied {
+            color: #dc2626 !important;
+            font-weight: bold;
+        }
+
+        /* Book Button */
+        .button {
+            display: inline-block;
+            background: #176344;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #20a66b;
+            transform: translateY(-2px);
+        }
+
+        .empty {
+            color: #8a9890;
+            font-size: 14px;
+            padding: 10px 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #103e2d;
+            color: #d7eee1;
+            text-align: center;
+            padding: 22px;
+            margin-top: 45px;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .container {
+                padding: 25px 5%;
+            }
+
+            .welcome {
+                padding: 28px 24px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 22px;
+            }
+
+            .slot-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 400px) {
+            .slot-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Park<span>Smart</span></div>
+
+        <nav>
+            <a href="{% url 'user_home' %}">Home</a>
+            <a href="{% url 'my_bookings' %}">My Bookings</a>
+            <a href="{% url 'user_profile' %}">My Profile</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- Welcome Section -->
+        <div class="welcome">
+            <h1>Welcome, {{ username }}! 👋</h1>
+            <p>Manage your parking easily with Smart Parking System.</p>
+        </div>
+
+        <!-- Dashboard Statistics -->
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Total Parking Slots</h3>
+                <p>{{ total_slots }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Available Slots</h3>
+                <p class="green">{{ available_slots }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Reserved Slots</h3>
+                <p class="orange">{{ reserved_slots }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Occupied Slots</h3>
+                <p class="red">{{ occupied_slots }}</p>
+            </div>
+
+        </div>
+
+        <!-- Two Wheeler Parking -->
+        <div class="section">
+
+            <h2>🏍️ Two Wheeler Parking</h2>
+
+            <div class="slot-list">
+
+                {% for slot in two_wheeler_slots %}
+
+                    {% if slot.currently_occupied %}
+
+                        <div class="slot occupied-slot">
+
+                            <h3>{{ slot.slot_number }}</h3>
+
+                            <p>Location: {{ slot.location }}</p>
+
+                            <p>Price: ₹{{ slot.price_per_hour }} / hour</p>
+
+                            <p class="occupied">● Currently Occupied</p>
+
+                        </div>
+
+                    {% elif slot.is_reserved %}
+
+                        <div class="slot reserved-slot">
+
+                            <h3>{{ slot.slot_number }}</h3>
+
+                            <p>Location: {{ slot.location }}</p>
+
+                            <p>Price: ₹{{ slot.price_per_hour }} / hour</p>
+
+                            <p class="reserved">● Reserved</p>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="slot available-slot">
+
+                            <h3>{{ slot.slot_number }}</h3>
+
+                            <p>Location: {{ slot.location }}</p>
+
+                            <p>Price: ₹{{ slot.price_per_hour }} / hour</p>
+
+                            <p class="available">● Available</p>
+
+                            <a href="{% url 'book_slot' slot.id %}" class="button">
+                                Select Slot
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+                {% empty %}
+
+                    <p class="empty">No two-wheeler slots available.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- Four Wheeler Parking -->
+        <div class="section">
+
+            <h2>🚗 Four Wheeler Parking</h2>
+
+            <div class="slot-list">
+
+                {% for slot in four_wheeler_slots %}
+
+                    {% if slot.currently_occupied %}
+
+                        <div class="slot occupied-slot">
+
+                            <h3>{{ slot.slot_number }}</h3>
+
+                            <p>Location: {{ slot.location }}</p>
+
+                            <p>Price: ₹{{ slot.price_per_hour }} / hour</p>
+
+                            <p class="occupied">● Currently Occupied</p>
+
+                        </div>
+
+                    {% elif slot.is_reserved %}
+
+                        <div class="slot reserved-slot">
+
+                            <h3>{{ slot.slot_number }}</h3>
+
+                            <p>Location: {{ slot.location }}</p>
+
+                            <p>Price: ₹{{ slot.price_per_hour }} / hour</p>
+
+                            <p class="reserved">● Reserved</p>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="slot available-slot">
+
+                            <h3>{{ slot.slot_number }}</h3>
+
+                            <p>Location: {{ slot.location }}</p>
+
+                            <p>Price: ₹{{ slot.price_per_hour }} / hour</p>
+
+                            <p class="available">● Available</p>
+
+                            <a href="{% url 'book_slot' slot.id %}" class="button">
+                                Select Slot
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+                {% empty %}
+
+                    <p class="empty">No four-wheeler slots available.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 ParkSmart. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

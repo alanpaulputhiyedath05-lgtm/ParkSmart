@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Parking Slot | ParkSmart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f8f5;
+            color: #1e293b;
+        }
+
+        header {
+            background: #064e3b;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #6ee7b7;
+        }
+
+        .subtitle {
+            color: #d1fae5;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 45px auto;
+        }
+
+        .booking-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            color: #064e3b;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .slot-details {
+            background: #f0fdf4;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            border-left: 5px solid #059669;
+        }
+
+        .slot-details h3 {
+            color: #064e3b;
+            margin-bottom: 17px;
+            font-size: 19px;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #d1fae5;
+            font-size: 14px;
+        }
+
+        .detail:last-child {
+            border-bottom: none;
+        }
+
+        .detail span {
+            color: #64748b;
+        }
+
+        .detail strong {
+            color: #065f46;
+            text-align: right;
+        }
+
+        .message {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .form-title {
+            color: #064e3b;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #334155;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+            background: white;
+        }
+
+        input:focus {
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5,150,105,0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #059669;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #047857;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #047857;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .amount-box {
+    background: #ecfdf5;
+    border: 2px solid #059669;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.amount-box p {
+    color: #047857;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.amount-box h2 {
+    color: #064e3b;
+    font-size: 27px;
+}
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 500px) {
+            .booking-card {
+                padding: 24px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .detail {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Park<span>Smart</span></div>
+    <div class="subtitle">Smart Parking Management System</div>
+</header>
+
+<div class="container">
+
+    <div class="booking-card">
+
+        <h1>Book Parking Slot</h1>
+
+        <p class="description">
+            Enter your vehicle and timing details to reserve your parking space.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <div class="slot-details">
+
+            <h3>Selected Slot Details</h3>
+
+            <div class="detail">
+                <span>Slot Number</span>
+                <strong>{{ slot.slot_number }}</strong>
+            </div>
+
+            <div class="detail">
+                <span>Location</span>
+                <strong>{{ slot.location }}</strong>
+            </div>
+
+            <div class="detail">
+                <span>Vehicle Type</span>
+                <strong>{{ slot.vehicle_type }}</strong>
+            </div>
+
+            <div class="detail">
+                <span>Price Per Hour</span>
+                <strong>₹{{ slot.price_per_hour }}</strong>
+            </div>
+
+        </div>
+
+        <h2 class="form-title">Booking Information</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Vehicle Number</label>
+
+                <input type="text"
+                       name="vehicle_number"
+                       placeholder="Example: KL07AB1234"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Start Time</label>
+
+                <input type="datetime-local"
+                       name="start_time"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>End Time</label>
+
+                <input type="datetime-local"
+                       name="end_time"
+                       required>
+            </div>
+            <div class="amount-box">
+    <p>Estimated Parking Amount</p>
+    <h2 id="totalAmount">₹0.00</h2>
+</div>
+
+            <button type="submit">
+                Confirm Booking
+            </button>
+
+        </form>
+
+        <a href="{% url 'user_home' %}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 ParkSmart | Smart Parking Management System
+</footer>
+
+<script>
+
+    var startInput = document.querySelector(
+        'input[name="start_time"]'
+    );
+
+    var endInput = document.querySelector(
+        'input[name="end_time"]'
+    );
+
+    var totalAmount = document.getElementById(
+        'totalAmount'
+    );
+
+    var pricePerHour = Number("{{ slot.price_per_hour }}");
+
+    // Get current date and time
+    function getCurrentDateTime() {
+
+        var now = new Date();
+
+        now.setMinutes(
+            now.getMinutes() - now.getTimezoneOffset()
+        );
+
+        return now.toISOString().slice(0, 16);
+    }
+
+    // Prevent past date and time
+    startInput.min = getCurrentDateTime();
+
+    endInput.min = getCurrentDateTime();
+
+    // Calculate parking amount
+    function calculateAmount() {
+
+        var startTime = new Date(startInput.value);
+        var endTime = new Date(endInput.value);
+
+        if (startInput.value && endInput.value) {
+
+            var difference = endTime - startTime;
+
+            if (startTime < new Date()) {
+
+                totalAmount.innerHTML = "Past Time Not Allowed";
+
+            }
+
+            else if (difference <= 0) {
+
+                totalAmount.innerHTML = "Invalid End Time";
+
+            }
+
+            else {
+
+                var hours = difference / (1000 * 60 * 60);
+
+                var amount = hours * pricePerHour;
+
+                totalAmount.innerHTML = "₹" + amount.toFixed(2);
+
+            }
+
+        } else {
+
+            totalAmount.innerHTML = "₹0.00";
+
+        }
+    }
+
+    // When start time changes
+    startInput.addEventListener("change", function() {
+
+        var currentTime = getCurrentDateTime();
+
+        startInput.min = currentTime;
+
+        if (startInput.value) {
+
+            endInput.min = startInput.value;
+
+            if (endInput.value && endInput.value <= startInput.value) {
+                endInput.value = "";
+            }
+
+        } else {
+
+            endInput.min = currentTime;
+
+        }
+
+        calculateAmount();
+
+    });
+
+    // When end time changes
+    endInput.addEventListener("change", function() {
+
+        calculateAmount();
+
+    });
+
+</script>
+
+</body>
+</html>

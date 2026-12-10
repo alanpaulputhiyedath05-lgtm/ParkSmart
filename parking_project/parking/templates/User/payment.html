@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Parking Payment | ParkSmart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f8f5;
+            color: #1e293b;
+        }
+
+        header {
+            background: #064e3b;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #6ee7b7;
+        }
+
+        .subtitle {
+            color: #d1fae5;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 45px auto;
+        }
+
+        .payment-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            color: #064e3b;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .booking-details {
+            background: #f0fdf4;
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 5px solid #059669;
+            margin-bottom: 28px;
+        }
+
+        .booking-details h3 {
+            color: #064e3b;
+            margin-bottom: 16px;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #d1fae5;
+            font-size: 14px;
+        }
+
+        .detail:last-child {
+            border-bottom: none;
+        }
+
+        .detail span {
+            color: #64748b;
+        }
+
+        .detail strong {
+            color: #065f46;
+            text-align: right;
+        }
+
+        .amount {
+            color: #059669 !important;
+            font-size: 21px;
+        }
+
+        .message {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .section-title {
+            color: #064e3b;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            margin-bottom: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: #059669;
+            background: #f0fdf4;
+        }
+
+        .payment-option input {
+            width: 18px;
+            height: 18px;
+            accent-color: #059669;
+            cursor: pointer;
+        }
+
+        .payment-option label {
+            color: #334155;
+            font-weight: bold;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .payment-description {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: normal;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #059669;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #047857;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #047857;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 500px) {
+            .payment-card {
+                padding: 24px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Park<span>Smart</span></div>
+    <div class="subtitle">Smart Parking Management System</div>
+</header>
+
+<div class="container">
+
+    <div class="payment-card">
+
+        <h1>Parking Payment</h1>
+
+        <p class="description">
+            Review your booking details and select a payment method.
+        </p>
+
+        <div class="booking-details">
+
+            <h3>Booking Details</h3>
+
+            <div class="detail">
+                <span>Booking ID</span>
+                <strong>{{ booking.id }}</strong>
+            </div>
+
+            <div class="detail">
+                <span>Slot Number</span>
+                <strong>{{ booking.parking_slot.slot_number }}</strong>
+            </div>
+
+            <div class="detail">
+                <span>Vehicle Number</span>
+                <strong>{{ booking.vehicle_number }}</strong>
+            </div>
+
+            <div class="detail">
+                <span>Total Amount</span>
+                <strong class="amount">₹{{ booking.total_amount }}</strong>
+            </div>
+
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <h2 class="section-title">Select Payment Method</h2>
+
+       
+<form method="POST">
+
+    {% csrf_token %}
+
+    <!-- Cash Payment -->
+    <div class="payment-option">
+
+        <input type="radio"
+               id="cash"
+               name="payment_method"
+               value="Cash"
+               required>
+
+        <label for="cash">
+            Cash
+            <span class="payment-description">
+                Pay directly at the parking counter
+            </span>
+        </label>
+
+    </div>
+
+    <!-- Card Payment -->
+    <!-- Card Payment -->
+<div class="payment-option">
+
+    <input type="radio"
+           id="card"
+           name="payment_method"
+           value="Card">
+
+    <label for="card">
+        Debit / Credit Card
+        <span class="payment-description">
+            Complete your card payment
+        </span>
+    </label>
+
+</div>
+
+    <button type="submit">
+        Continue to Payment
+    </button>
+
+</form>
+
+
+        <a href="{% url 'my_bookings' %}" class="back-link">
+            ← Back to My Bookings
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 ParkSmart | Smart Parking Management System
+</footer>
+
+</body>
+</html>

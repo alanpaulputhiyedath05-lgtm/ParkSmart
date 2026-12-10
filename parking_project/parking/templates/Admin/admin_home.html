@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | ParkSmart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f8f5;
+            color: #1e293b;
+        }
+
+        header {
+            background: #064e3b;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #6ee7b7;
+        }
+
+        .admin-label {
+            color: #d1fae5;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 45px auto;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome h2 {
+            color: #064e3b;
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        .section-title {
+            color: #064e3b;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-bottom: 45px;
+        }
+
+        .card {
+            background: white;
+            padding: 27px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-bottom: 4px solid #059669;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.09);
+        }
+
+        .card h3 {
+            color: #64748b;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            color: #059669;
+            font-size: 35px;
+        }
+
+        .manage-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .manage-section p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-btn {
+            background: #059669;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background: #047857;
+        }
+
+        .manage-btn {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .manage-btn:hover {
+            background: #a7f3d0;
+        }
+
+        .logout-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .logout-btn:hover {
+            background: #fecaca;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            .welcome h2 {
+                font-size: 24px;
+            }
+
+            .manage-section {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <div class="logo">Park<span>Smart</span></div>
+        <div class="admin-label">Administration Panel</div>
+    </div>
+
+    <a href="{% url 'logout' %}" class="btn logout-btn">
+        Logout
+    </a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome, {{ request.user.username }}!</h2>
+        <p>Manage your parking system from your admin dashboard.</p>
+    </div>
+
+    <h2 class="section-title">Parking Overview</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Parking Slots</h3>
+            <h2>{{ total_slots }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Available Slots</h3>
+            <h2>{{ available_slots }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Occupied Slots</h3>
+            <h2>{{ occupied_slots }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Bookings</h3>
+            <h2>{{ total_bookings }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Registered Users</h3>
+            <h2>{{ total_users }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Payments</h3>
+            <h2>{{ total_payments }}</h2>
+        </div>
+
+    </div>
+
+    <div class="manage-section">
+
+        <h2 class="section-title">Manage Parking</h2>
+
+        <p>Add new parking spaces or view and update existing parking slots.</p>
+
+        <div class="actions">
+
+            <a href="{% url 'add_slot' %}" class="btn add-btn">
+                + Add Parking Slot
+            </a>
+
+            <a href="{% url 'manage_slots' %}" class="btn manage-btn">
+                Manage Parking Slots
+            </a>
+
+            <a href="{% url 'admin_bookings' %}" class="btn manage-btn">
+                 Manage Bookings
+            </a>
+
+            <a href="{% url 'admin_users' %}" class="btn manage-btn">
+                Manage Users
+            </a>
+
+            <a href="{% url 'admin_payments' %}" class="btn manage-btn">
+               Manage Payments
+            </a>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 ParkSmart | Smart Parking Management System
+</footer>
+
+</body>
+</html>

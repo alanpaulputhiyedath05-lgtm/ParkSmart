@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile | ParkSmart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8f5;
+            color: #263b30;
+        }
+
+        header {
+            background: #103e2d;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #83e6b1;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #e4f4e9;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #83e6b1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            margin: 45px auto;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #176344, #23865c);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #d9f2e3;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(25,70,45,0.06);
+            border: 1px solid #e8eee8;
+        }
+
+        .form-card h2 {
+            color: #174b35;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #52665a;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce8df;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #20a66b;
+            box-shadow: 0 0 0 3px rgba(32,166,107,0.1);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .save-btn {
+            background: #176344;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #20a66b;
+        }
+
+        .cancel-btn {
+            background: #e5eee7;
+            color: #174b35;
+        }
+
+        .cancel-btn:hover {
+            background: #d1e5d7;
+        }
+
+        footer {
+            background: #103e2d;
+            color: #d7eee1;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">Park<span>Smart</span></div>
+
+    <nav>
+        <a href="{% url 'user_home' %}">Home</a>
+        <a href="{% url 'user_profile' %}">My Profile</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Edit My Profile ✏️</h1>
+        <p>Update your personal account information.</p>
+    </div>
+
+    <div class="form-card">
+
+        <h2>Personal Information</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+    <label>Username</label>
+    <input type="text"
+           name="username"
+           value="{{ user.username }}"
+           placeholder="Enter username"
+           required>
+</div>
+
+        
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email"
+                       name="email"
+                       value="{{ user.email }}"
+                       placeholder="Enter email address"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel"
+                       name="phone"
+                       value="{{ profile.phone }}"
+                       placeholder="Enter phone number"
+                       maxlength="10"
+                       pattern="[0-9]{10}"
+                       required>
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit" class="button save-btn">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'user_profile' %}" class="button cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 ParkSmart. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
